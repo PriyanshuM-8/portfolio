@@ -18,7 +18,6 @@ const fallbackProjects = [
 
 const TYPE = {
   Frontend:  { bg:"rgba(201,136,38,0.11)", color:GOLD,       border:"rgba(201,136,38,0.3)",   dot:GOLD },
-  Backend:   { bg:"rgba(59,130,246,0.1)",  color:"#60a5fa",  border:"rgba(59,130,246,0.3)",   dot:"#60a5fa" },
   Fullstack: { bg:"rgba(168,85,247,0.1)",  color:"#c084fc",  border:"rgba(168,85,247,0.3)",   dot:"#c084fc" },
 };
 
@@ -71,7 +70,7 @@ const Projects = () => {
           {/* Filter pill */}
           <div className="inline-flex items-center gap-8 p-1 rounded-2xl"
             style={{ background:"#0c0c0c", border:"1px solid rgba(201,136,38,0.12)" }}>
-            {["All","Frontend","Backend","Fullstack"].map(f => (
+            {["All","Frontend","Fullstack"].map(f => (
               <button key={f} onClick={() => setFilter(f)}
                 className="px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-[0.18em] transition-all duration-280 cursor-pointer"
                 style={filter === f

@@ -165,7 +165,7 @@ const Contact = () => {
                       <input type={f.type} required value={form[f.key]} placeholder={f.placeholder}
                         onChange={e => setForm({ ...form, [f.key]: e.target.value })}
                         className="w-full rounded-2xl px-4 py-3 text-sm text-white outline-none transition-all duration-280"
-                        style={{ background: "#0b0b0b", border: "1px solid rgba(201,136,38,0.12)", color: "white" }}
+                        style={{ background: "#0b0b0b", border: "1px solid rgba(201,136,38,0.12)", color: "white",padding:"10px" }}
                         onFocus={e => { e.target.style.borderColor = "rgba(201,136,38,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(201,136,38,0.06)"; }}
                         onBlur={e => { e.target.style.borderColor = "rgba(201,136,38,0.12)"; e.target.style.boxShadow = "none"; }} />
                     </div>
@@ -175,7 +175,7 @@ const Contact = () => {
                     <textarea required rows="5" value={form.message} placeholder="Tell me about your project..."
                       onChange={e => setForm({ ...form, message: e.target.value })}
                       className="w-full rounded-2xl px-4 py-3 text-sm text-white outline-none transition-all duration-280"
-                      style={{ background: "#0b0b0b", border: "1px solid rgba(201,136,38,0.12)", resize: "none", color: "white" }}
+                      style={{ background: "#0b0b0b", border: "1px solid rgba(201,136,38,0.12)", resize: "none", color: "white", padding:"10px" }}
                       onFocus={e => { e.target.style.borderColor = "rgba(201,136,38,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(201,136,38,0.06)"; }}
                       onBlur={e => { e.target.style.borderColor = "rgba(201,136,38,0.12)"; e.target.style.boxShadow = "none"; }} />
                   </div>

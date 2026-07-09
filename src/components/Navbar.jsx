@@ -82,7 +82,7 @@ const Navbar = () => {
 
         {/* Hamburger */}
         <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden flex flex-col gap-[5px] p-2 rounded-lg" aria-label="Menu"
-          style={{ border: "1px solid rgba(201,136,38,0.15)" }}>
+          style={{ border: "1px solid rgba(201,136,38,0.15)",padding:"50px" }}>
           <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${
             menuOpen ? "rotate-45 translate-y-[7px]" : ""
           }`} style={{ background: "#c98826" }} />
@@ -98,8 +98,8 @@ const Navbar = () => {
       {/* Mobile Nav */}
       {menuOpen && (
         <div className="md:hidden fixed inset-x-0 top-14 bottom-0 overflow-y-auto flex flex-col z-50 "
-          style={{ background: "rgba(8,8,8,0.97)", backdropFilter: "blur(20px)", borderTop: "1px solid rgba(201,136,38,0.1)"}}>
-          <div className="px-6 py-8 flex flex-col gap-1">
+          style={{ background: "rgba(8,8,8,0.97)", backdropFilter: "blur(20px)", borderTop: "1px solid rgba(201,136,38,0.1)",padding:"20px"}}>
+          <div className="px-6 py-8 flex flex-col gap-1 ">
             {NAV_ITEMS.map((item) => (
               <a key={item} href={`#${item}`} onClick={() => setMenuOpen(false)}
                 className="flex items-center justify-between py-4 text-sm font-semibold uppercase tracking-[0.2em] transition-colors border-b"
