@@ -199,7 +199,7 @@ const Contact = () => {
       <footer
         className="relative z-10 mt-28 overflow-hidden"
         style={{
-          borderTop: "1px solid rgba(201,136,38,0.10)",
+          borderTop: "1px solid rgba(201,136,38,0.10)", margin:"auto"
         }}
       >
         {/* Top Golden Accent */}
@@ -228,31 +228,23 @@ const Contact = () => {
             className="h-px w-full "
             style={{
               background:
-                "linear-gradient(90deg,transparent,rgba(201,136,38,0.18),transparent)",
+                "linear-gradient(90deg,transparent,rgba(201,136,38,0.18),transparent)",margin:"auto"
             }}
           />
 
           {/* Bottom */}
-          <div className="flex flex-col md:flex-row items-center justify-between m-auto p-20 gap-4" style={{ padding: "4%" }}>
+          <div className="flex flex-col md:flex-row items-center justify-center  m-auto p-20 gap-2" style={{ padding: "3%" }}>
 
             <p className="text-slate-500 text-xs tracking-wide">
-              © {YEAR}
+              © {YEAR} 
               <span
-                className="font-semibold ml-1"
-                style={{ color: "rgba(201,136,38,0.85)" }}
+                className="font-semibold"
+                style={{ color: "rgba(201,136,38,0.85)", marginLeft:"5px" }}
               >
                 Priyanshu Maddeshiya
               </span>
               . All rights reserved.
             </p>
-
-            <div className="flex items-center gap-2 text-xs text-slate-600">
-              <span>Built with</span>
-              <span style={{ color: GOLD }}>React</span>
-              <span>•</span>
-              <span style={{ color: GOLD }}>GSAP </span>
-            </div>
-
           </div>
         </div>
       </footer>

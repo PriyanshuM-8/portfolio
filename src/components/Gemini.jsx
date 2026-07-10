@@ -71,6 +71,7 @@ export default function Gemini() {
           ? <X size={22} color="#080808" strokeWidth={2.5} />
           : <Sparkles size={22} color="#080808" strokeWidth={2.5} />
         }
+        
       </button>
 
       {/* ── Chat Popup ── */}
