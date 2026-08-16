@@ -73,7 +73,7 @@ const Navbar = () => {
           ))}
           <a href="#contact"
             className="ml-1 px-4 py-2 text-[11px] font-bold tracking-widest uppercase rounded-xl border transition-all duration-300 hover:-translate-y-0.5"
-            style={{ borderColor: "rgba(201,136,38,0.5)", color: "#c98826" }}
+            style={{ borderColor: "rgba(201,136,38,0.5)", color: "#c98826", padding:"5px" }}
             onMouseEnter={e => { e.currentTarget.style.background = "#c98826"; e.currentTarget.style.color = "#080808"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(201,136,38,0.3)"; }}
             onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#c98826"; e.currentTarget.style.boxShadow = "none"; }}>
             Hire Me

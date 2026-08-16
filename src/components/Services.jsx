@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Code2, Server, Globe, Plug, Palette, Zap } from "lucide-react";
+import Loader from "./Loader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,22 +21,25 @@ const fallbackServices = [
 
 const Services = () => {
   const [services, setServices] = useState([]);
+  const [loading, setLoading]   = useState(true);
   const titleRef = useRef(null);
   const cardsRef = useRef([]);
 
   useEffect(() => {
+    setLoading(true);
     fetch(`${import.meta.env.VITE_API_URL}/api/services`)
       .then(r => r.json())
       .then(d => setServices(d?.length ? d : fallbackServices))
-      .catch(() => setServices(fallbackServices));
+      .catch(() => setServices(fallbackServices))
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
-    if (!services.length) return;
+    if (loading || !services.length) return;
     gsap.fromTo(titleRef.current, { opacity:0, y:32 }, { opacity:1, y:0, duration:0.7, scrollTrigger:{ trigger:titleRef.current, start:"top 88%" } });
     gsap.fromTo(cardsRef.current.filter(Boolean), { opacity:0, y:42, scale:0.94 },
       { opacity:1, y:0, scale:1, duration:0.48, stagger:0.08, ease:"power3.out", scrollTrigger:{ trigger:cardsRef.current[0], start:"top 88%" } });
-  }, [services]);
+  }, [loading, services]);
 
   return (
     <section id="services" className="py-20 md:py-28 relative overflow-hidden " style={{ background:"#070707" }}>
@@ -63,50 +67,54 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service, i) => {
-            const Icon  = ICONS[i % ICONS.length];
-            const color = COLORS[i % COLORS.length];
-            return (
-              <div key={service._id || i} ref={el => (cardsRef.current[i] = el)}
-                className="group relative rounded-3xl p-7 min-h-[220px] transition-all duration-320 hover:-translate-y-1.5 overflow-hidden cursor-default flex flex-col"
-                style={{ background:"linear-gradient(155deg,#0f0f0f,#0a0a0a)", border:"1px solid rgba(201,136,38,0.08)" }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor="rgba(201,136,38,0.3)"; e.currentTarget.style.boxShadow="0 20px 55px rgba(0,0,0,0.4)"; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor="rgba(201,136,38,0.08)"; e.currentTarget.style.boxShadow="none"; }}>
+        {loading ? (
+          <Loader text="Loading Services..." />
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {services.map((service, i) => {
+              const Icon  = ICONS[i % ICONS.length];
+              const color = COLORS[i % COLORS.length];
+              return (
+                <div key={service._id || i} ref={el => (cardsRef.current[i] = el)}
+                  className="group relative rounded-3xl p-7 min-h-[220px] transition-all duration-320 hover:-translate-y-1.5 overflow-hidden cursor-default flex flex-col"
+                  style={{ background:"linear-gradient(155deg,#0f0f0f,#0a0a0a)", border:"1px solid rgba(201,136,38,0.08)" }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor="rgba(201,136,38,0.3)"; e.currentTarget.style.boxShadow="0 20px 55px rgba(0,0,0,0.4)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor="rgba(201,136,38,0.08)"; e.currentTarget.style.boxShadow="none"; }}>
 
-                {/* Top color shimmer */}
-                <div className="absolute top-0 inset-x-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background:`linear-gradient(90deg,transparent,${color},transparent)` }} />
+                  {/* Top color shimmer */}
+                  <div className="absolute top-0 inset-x-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{ background:`linear-gradient(90deg,transparent,${color},transparent)` }} />
 
-                {/* Hover bg glow */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-600 pointer-events-none"
-                  style={{ background:`radial-gradient(circle at 25% 25%,${color}09,transparent 60%)` }} />
+                  {/* Hover bg glow */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-600 pointer-events-none"
+                    style={{ background:`radial-gradient(circle at 25% 25%,${color}09,transparent 60%)` }} />
 
-                {/* Number watermark */}
-                <span className="absolute bottom-4 right-5 font-black select-none pointer-events-none"
-                  style={{ color:"rgba(255,255,255,0.04)", fontSize:"3.8rem", fontFamily:"'Space Grotesk',sans-serif", lineHeight:1 }}>
-                  {String(i + 1).padStart(2,"0")}
-                </span>
+                  {/* Number watermark */}
+                  <span className="absolute bottom-4 right-5 font-black select-none pointer-events-none"
+                    style={{ color:"rgba(255,255,255,0.04)", fontSize:"3.8rem", fontFamily:"'Space Grotesk',sans-serif", lineHeight:1 }}>
+                    {String(i + 1).padStart(2,"0")}
+                  </span>
 
-                <div className="relative z-10 flex flex-col flex-1">
-                  <div className="w-11 h-11 rounded-2xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
-                    style={{ background:`${color}15`, border:`1px solid ${color}28` }}>
-                    <Icon className="w-5 h-5" style={{ color }} />
+                  <div className="relative z-10 flex flex-col flex-1">
+                    <div className="w-11 h-11 rounded-2xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
+                      style={{ background:`${color}15`, border:`1px solid ${color}28` }}>
+                      <Icon className="w-5 h-5" style={{ color }} />
+                    </div>
+                    <h3 className="font-bold text-white mb-2.5 leading-snug" style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize:"clamp(0.85rem,1.9vw,0.95rem)" }}>
+                      {service.title}
+                    </h3>
+                    <p className="text-slate-500 leading-[1.82] flex-1" style={{ fontSize:"clamp(0.74rem,1.5vw,0.8rem)" }}>
+                      {service.desc}
+                    </p>
+                    {/* bottom accent */}
+                    <div className="mt-5 h-px w-0 group-hover:w-full transition-all duration-500"
+                      style={{ background:`linear-gradient(90deg,${color}55,transparent)` }} />
                   </div>
-                  <h3 className="font-bold text-white mb-2.5 leading-snug" style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize:"clamp(0.85rem,1.9vw,0.95rem)" }}>
-                    {service.title}
-                  </h3>
-                  <p className="text-slate-500 leading-[1.82] flex-1" style={{ fontSize:"clamp(0.74rem,1.5vw,0.8rem)" }}>
-                    {service.desc}
-                  </p>
-                  {/* bottom accent */}
-                  <div className="mt-5 h-px w-0 group-hover:w-full transition-all duration-500"
-                    style={{ background:`linear-gradient(90deg,${color}55,transparent)` }} />
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className="section-divider mt-20" />

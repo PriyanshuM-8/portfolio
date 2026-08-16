@@ -93,12 +93,12 @@ const Home = () => {
 
               {/* Badges */}
               <div className="absolute -top-5 -right-6 text-[11px] font-bold px-3 py-1.5 rounded-xl whitespace-nowrap"
-                style={{ background: "#111", border: "1px solid rgba(201,136,38,0.35)", color: GOLD, boxShadow: "0 6px 24px rgba(0,0,0,0.5)" }}>
-                ⚡ MERN Stack
+                style={{ background: "#111", border: "1px solid rgba(201,136,38,0.35)", color: GOLD, boxShadow: "0 6px 24px rgba(0,0,0,0.5)", padding:"2px" }}>
+                MERN Stack
               </div>
               <div className="absolute -bottom-5 -left-6 text-[11px] font-bold px-3 py-1.5 rounded-xl whitespace-nowrap"
-                style={{ background: "#111", border: "1px solid rgba(201,136,38,0.35)", color: GOLD, boxShadow: "0 6px 24px rgba(0,0,0,0.5)" }}>
-                🚀 Full Stack Dev
+                style={{ background: "#111", border: "1px solid rgba(201,136,38,0.35)", color: GOLD, boxShadow: "0 6px 24px rgba(0,0,0,0.5)", padding:"2px" }}>
+                 Full Stack Dev
               </div>
             </div>
           </div>
@@ -147,17 +147,17 @@ const Home = () => {
           </p>
 
           {/* Buttons */}
-          <div ref={btnsRef} className="flex flex-wrap gap-3 justify-center md:justify-start">
+          <div ref={btnsRef} className="flex flex-wrap gap-5 justify-center md:justify-start">
             <a href="#projects"
               className="px-7 py-3 font-bold rounded-2xl transition-all duration-300 hover:-translate-y-1 text-[#080808] flex items-center gap-2 text-sm"
-              style={{ background: `linear-gradient(135deg,#c98826,#f0b429)`, letterSpacing: "0.04em", boxShadow: "0 4px 22px rgba(201,136,38,0.3)" }}
+              style={{ background: `linear-gradient(135deg,#c98826,#f0b429)`, letterSpacing: "0.04em", boxShadow: "0 4px 22px rgba(201,136,38,0.3)", padding:"5px", margin:"10px" }}
               onMouseEnter={e => e.currentTarget.style.boxShadow = "0 10px 38px rgba(201,136,38,0.5)"}
               onMouseLeave={e => e.currentTarget.style.boxShadow = "0 4px 22px rgba(201,136,38,0.3)"}>
               View Projects →
             </a>
             <a href="#contact"
               className="px-7 py-3 font-bold rounded-2xl border transition-all duration-300 hover:-translate-y-1 flex items-center gap-2 text-sm"
-              style={{ borderColor: "rgba(201,136,38,0.45)", color: GOLD, background: "transparent", letterSpacing: "0.04em" }}
+              style={{ borderColor: "rgba(201,136,38,0.45)", color: GOLD, background: "transparent", letterSpacing: "0.04em" , padding:"5px", margin:"10px"}}
               onMouseEnter={e => { e.currentTarget.style.background = "rgba(201,136,38,0.09)"; e.currentTarget.style.borderColor = "rgba(201,136,38,0.7)"; e.currentTarget.style.boxShadow = "0 8px 28px rgba(201,136,38,0.15)"; }}
               onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "rgba(201,136,38,0.45)"; e.currentTarget.style.boxShadow = "none"; }}>
               Hire Me ✦
@@ -165,16 +165,16 @@ const Home = () => {
           </div>
 
           {/* Social */}
-          <div ref={socialRef} className="flex items-center gap-4 mt-8 justify-center md:justify-start">
-            <span className="text-slate-700 text-[10px] tracking-[0.3em] uppercase font-semibold">Follow</span>
+          <div ref={socialRef} className="flex items-center gap-4 mt-8 justify-center md:justify-start" style={{padding:"10px"}}>
+            <span className="text-slate-700 text-[12px] tracking-[0.3em] uppercase font-semibold">Follow</span>
             <div className="flex-1 h-px max-w-[60px]" style={{ background: `linear-gradient(90deg,rgba(201,136,38,0.25),transparent)` }} />
             {[
               { label: "GitHub", href: "https://github.com/PriyanshuM-8" },
               { label: "LinkedIn", href: "https://www.linkedin.com/in/priyanshum1" },
             ].map(s => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer"
-                className="text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1.5 rounded-lg transition-all duration-250"
-                style={{ color: "#475569", border: "1px solid rgba(255,255,255,0.06)" }}
+                className="text-[12px] font-bold tracking-[0.15em] uppercase px-3 py-1.5 rounded-lg transition-all duration-250"
+                style={{ color: "#475569", border: "2px solid rgba(255,255,255,0.06)",padding:"4px" }}
                 onMouseEnter={e => { e.currentTarget.style.color = GOLD; e.currentTarget.style.borderColor = "rgba(201,136,38,0.35)"; e.currentTarget.style.background = "rgba(201,136,38,0.05)"; }}
                 onMouseLeave={e => { e.currentTarget.style.color = "#475569"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)"; e.currentTarget.style.background = "transparent"; }}>
                 {s.label}
