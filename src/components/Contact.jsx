@@ -14,9 +14,20 @@ const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
   const titleRef = useRef(null);
   const leftRef = useRef(null);
   const rightRef = useRef(null);
+
+  useEffect(() => {
+    let timer;
+    if (cooldown > 0) {
+      timer = setInterval(() => {
+        setCooldown((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [cooldown]);
 
   useEffect(() => {
     gsap.fromTo(titleRef.current, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.7, scrollTrigger: { trigger: titleRef.current, start: "top 88%" } });
@@ -26,6 +37,7 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (cooldown > 0) return;
     setSending(true);
     try {
       const res = await fetch(`${API}/api/contact`, {
@@ -38,6 +50,7 @@ const Contact = () => {
         throw new Error(data.detail || data.error || "Failed to send email.");
       }
       setSent(true);
+      setCooldown(30); // 30 seconds cooldown timer
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
       Swal.fire({
@@ -149,12 +162,12 @@ const Contact = () => {
                     <h3 className="text-xl font-black text-white mb-2" style={{ fontFamily: "'Space Grotesk',sans-serif" }}>Message Sent! 🎉</h3>
                     <p className="text-slate-500 text-sm">Thanks for reaching out. I'll get back to you soon.</p>
                   </div>
-                  <button onClick={() => setSent(false)}
-                    className="text-xs font-bold px-4 py-2 rounded-xl transition-all duration-200"
+                  <button onClick={() => setSent(false)} disabled={cooldown > 0}
+                    className="text-xs font-bold px-4 py-2 rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{ color: GOLD, border: "1px solid rgba(201,136,38,0.2)" }}
                     onMouseEnter={e => e.currentTarget.style.background = "rgba(201,136,38,0.08)"}
                     onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-                    Send another →
+                    {cooldown > 0 ? `Send another (${cooldown}s)` : "Send another →"}
                   </button>
                 </div>
               ) : (
@@ -182,14 +195,23 @@ const Contact = () => {
                       onFocus={e => { e.target.style.borderColor = "rgba(201,136,38,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(201,136,38,0.06)"; }}
                       onBlur={e => { e.target.style.borderColor = "rgba(201,136,38,0.12)"; e.target.style.boxShadow = "none"; }} />
                   </div>
-                  <button type="submit" disabled={sending}
-                    className="flex items-center justify-center gap-2 w-full py-3.5 font-bold text-sm rounded-2xl transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer"
+                  <button type="submit" disabled={sending || cooldown > 0}
+                    className="flex items-center justify-center gap-2 w-full py-3.5 font-bold text-sm rounded-2xl transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     style={{ background: `linear-gradient(135deg,${GOLD},#f0b429)`, color: "#080808", boxShadow: "0 4px 22px rgba(201,136,38,0.28)" }}
-                    onMouseEnter={e => e.currentTarget.style.boxShadow = "0 10px 36px rgba(201,136,38,0.45)"}
+                    onMouseEnter={e => { if (!sending && cooldown === 0) e.currentTarget.style.boxShadow = "0 10px 36px rgba(201,136,38,0.45)"; }}
                     onMouseLeave={e => e.currentTarget.style.boxShadow = "0 4px 22px rgba(201,136,38,0.28)"}>
-                    {sending
-                      ? <span className="w-4 h-4 border-2 border-[#080808] border-t-transparent rounded-full animate-spin" />
-                      : <><Send className="w-4 h-4" /> Send Message</>}
+                    {sending ? (
+                      <span className="flex items-center gap-2">
+                        <span className="w-4 h-4 border-2 border-[#080808] border-t-transparent rounded-full animate-spin" />
+                        Sending Email...
+                      </span>
+                    ) : cooldown > 0 ? (
+                      <span className="flex items-center gap-2">
+                        ⏳ Resend available in {cooldown}s
+                      </span>
+                    ) : (
+                      <><Send className="w-4 h-4" /> Send Message</>
+                    )}
                   </button>
                 </form>
               )}
