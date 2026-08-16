@@ -33,14 +33,17 @@ const Contact = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error();
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.detail || data.error || "Failed to send email.");
+      }
       setSent(true);
       setForm({ name: "", email: "", message: "" });
-    } catch {
+    } catch (err) {
       Swal.fire({
         icon: "error",
-        title: "Oops...",
-        text: "Something went wrong!",
+        title: "Email Failed",
+        text: err.message || "Something went wrong!",
       });
     } finally {
       setSending(false);
