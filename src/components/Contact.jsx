@@ -50,7 +50,7 @@ const Contact = () => {
         throw new Error(data.detail || data.error || "Failed to send email.");
       }
       setSent(true);
-      setCooldown(30); // 30 seconds cooldown timer
+      setCooldown(10); // 10 seconds cooldown timer
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
       Swal.fire({
